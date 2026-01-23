@@ -31,6 +31,12 @@
   --color-deep-navy-10: rgba(26, 28, 32, 0.1);
   --color-deep-navy-05: rgba(26, 28, 32, 0.05);
 
+  /* Agencor-style tokens */
+  --color-agencor-bg: #F8F8F8;
+  --color-agencor-dark: #141414;
+  --color-agencor-muted: #7F7F7F;
+  --color-agencor-card: #F3F3F3;
+
   /* Typography — Public Sans for Civic Authority */
   --font-display: "Public Sans", system-ui, -apple-system, sans-serif;
   --font-body: "Public Sans", system-ui, -apple-system, sans-serif;
@@ -196,7 +202,6 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
-    overflow-x: hidden;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -221,7 +226,6 @@
     line-height: var(--leading-normal);
     color: var(--color-deep-navy);
     background-color: var(--color-heritage-cream);
-    overflow-x: hidden;
     min-height: 100vh;
   }
 

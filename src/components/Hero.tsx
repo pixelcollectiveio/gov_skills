@@ -1,158 +1,100 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { motion } from 'framer-motion'
-import VerticalBentoCarousel from './VerticalBentoCarousel'
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   HERO SECTION — HIMS PATTERN
-   PRIME: Asymmetric composition, left-heavy text, right carousel
-   Creates reading flow toward action
+   HERO SECTION — AGENCOR EXACT MATCH
+   Layout: Two-column with left text, right floating card
+   Scroll: Linear 1:1, no sticky, no transforms on scroll
    ═══════════════════════════════════════════════════════════════════════════ */
+
+
 
 export default function Hero() {
     return (
         <section
-            className="relative overflow-hidden pt-32 lg:pt-40 pb-20 lg:pb-32 min-h-screen sticky top-0 z-0 bg-[#F8F6F2]"
+            className="sticky top-0 z-[1] overflow-hidden bg-[#f5f3ea]"
+            style={{ paddingTop: '120px', paddingBottom: '120px', height: '100vh' }}
         >
-            <div className="container">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div className="container h-full flex items-center justify-center">
+                <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
 
                     {/* ═══════════════════════════════════════════════════════════════
-              LEFT COLUMN — Typography with tension, not centered defaults
-              55% of grid (7 columns)
-          ═══════════════════════════════════════════════════════════════ */}
-                    <div className="lg:col-span-7 min-w-0">
-                        {/* Eyebrow — Wayfinding typography */}
-                        <motion.span
-                            initial={{ opacity: 0, y: 16 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                            className="
-                inline-block text-moss-green font-semibold
-                text-xs tracking-wayfinding uppercase
-                mb-6
-              "
-                        >
-                            Civic Utility Platform
-                        </motion.span>
-
-                        {/* Headline — 80-110pt equivalent, tight tracking, blur-to-sharp reveal */}
-                        <motion.h1
-                            initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
-                            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                            transition={{ duration: 0.8, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-                            className="
-                text-[2.75rem] sm:text-5xl md:text-6xl lg:text-[4.5rem] xl:text-[5rem]
-                font-medium leading-[1.05] tracking-tight
-                text-deep-navy mb-8
-                text-balance
-              "
-                            style={{ marginLeft: '-0.03em' }} /* Optical correction for large type */
-                        >
-                            The operating system for government hiring.
-                        </motion.h1>
-
-                        {/* Subheadline — Relaxed line height, muted */}
-                        <motion.p
-                            initial={{ opacity: 0, y: 24 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-                            className="
-                text-lg lg:text-xl text-deep-navy-70
-                leading-relaxed max-w-xl mb-10
-                text-pretty
-              "
-                        >
-                            We bring together qualified candidates and the government agencies
-                            that need them. Simple, transparent, and built for public service.
-                        </motion.p>
-
-                        {/* CTAs — Real handlers, all 5 states */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 24 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                            className="flex flex-col sm:flex-row gap-4"
-                        >
-                            {/* Primary CTA — Moss green, terracotta understates */}
-                            <Link
-                                to="/employers"
-                                className="
-                  group inline-flex items-center justify-center gap-2.5
-                  px-8 py-4 bg-moss-green text-white
-                  rounded-xl font-medium text-base
-                  transition-all duration-200
-                  hover:bg-moss-green-hover hover:shadow-lg hover:-translate-y-0.5
-                  focus-visible:ring-2 focus-visible:ring-moss-green focus-visible:ring-offset-2
-                  active:translate-y-0 active:shadow-md
-                  min-h-[52px]
-                "
-                            >
-                                <span>For Employers</span>
-                                <ArrowRight
-                                    size={18}
-                                    className="transition-transform duration-200 group-hover:translate-x-1"
-                                />
-                            </Link>
-
-                            {/* Secondary CTA — Border treatment */}
-                            <Link
-                                to="/job-seekers"
-                                className="
-                  inline-flex items-center justify-center
-                  px-8 py-4 bg-white border-2 border-warm-gray
-                  text-deep-navy rounded-xl font-medium text-base
-                  transition-all duration-200
-                  hover:border-deep-navy hover:bg-heritage-cream
-                  focus-visible:ring-2 focus-visible:ring-deep-navy focus-visible:ring-offset-2
-                  active:bg-heritage-cream-dark
-                  min-h-[52px]
-                "
-                            >
-                                For Job Seekers
-                            </Link>
-                        </motion.div>
-
-                        {/* Trust Signals — Premium treatment */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 16 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                            className="
-                mt-16 pt-8 border-t border-deep-navy-10
-                flex flex-wrap items-center gap-x-8 gap-y-3
-                text-sm text-deep-navy-50 font-medium
-              "
-                        >
-                            <span className="flex items-center gap-2">
-                                <span className="w-1.5 h-1.5 bg-moss-green rounded-full" />
-                                Trusted by 50+ Agencies
-                            </span>
-                            <span className="flex items-center gap-2">
-                                <span className="w-1.5 h-1.5 bg-moss-green rounded-full" />
-                                SOC2 Compliant
-                            </span>
-                            <span className="flex items-center gap-2">
-                                <span className="w-1.5 h-1.5 bg-moss-green rounded-full" />
-                                Built in USA
-                            </span>
-                        </motion.div>
-                    </div>
-
-                    {/* ═══════════════════════════════════════════════════════════════
-              RIGHT COLUMN — Vertical Bento Carousel
-              45% of grid (5 columns)
-              Hidden on mobile, signature element on desktop
-          ═══════════════════════════════════════════════════════════════ */}
+                        CENTERED COLUMN — Typography matching Agencor specs
+                    ═══════════════════════════════════════════════════════════════ */}
+                    {/* Eyebrow — 12px, weight 400, uppercase */}
                     <motion.div
-                        initial={{ opacity: 0, x: 40 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                        className="lg:col-span-5 hidden md:block min-w-0"
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                        className="flex items-center justify-center gap-6 mb-8"
                     >
-                        <VerticalBentoCarousel />
+                        <span className="text-xs font-normal text-[#141414] opacity-60">
+                            ©2025
+                        </span>
+                        <span className="text-xs font-normal text-[#141414] opacity-60">
+                            Civic Utility Platform
+                        </span>
                     </motion.div>
 
+                    {/* H1 — 96px target, weight 400, line-height 1.0, letter-spacing -4px */}
+                    {/* Dual-tone: primary #141414, secondary #7F7F7F */}
+                    <motion.h1
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                        className="
+                                text-[2.5rem] sm:text-[3.5rem] md:text-[4.5rem] lg:text-[5rem] xl:text-[5.5rem]
+                                font-normal leading-[1] tracking-[-0.04em]
+                                mb-10
+                            "
+                        style={{ marginLeft: '-0.02em' }}
+                    >
+                        <span className="text-[#3a392d]">The operating system for </span>
+                        <span className="text-[#736e4e]">government hiring.</span>
+                    </motion.h1>
+
+                    {/* Body — 28px, weight 400, max-width 660px */}
+                    <motion.p
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+                        className="
+                                text-xl md:text-[1.75rem] font-normal text-[#3a392d]
+                                leading-[1.25] tracking-[-0.03em]
+                                max-w-[660px] mx-auto mb-12
+                            "
+                    >
+                        We bring together qualified candidates and the government agencies
+                        that need them. Simple, transparent, and built for public service.
+                    </motion.p>
+
+                    {/* CTA Button — 148px × 47px, 8px radius, bg #141414 */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                        <Link
+                            to="/employers"
+                            className="
+                                    group inline-flex items-center justify-center gap-2
+                                    px-6 py-3
+                                    bg-[#736e4e] text-white
+                                    rounded-lg text-sm font-semibold
+                                    transition-all duration-200
+                                    hover:bg-[#3a392d]
+                                    focus-visible:ring-2 focus-visible:ring-[#3a392d] focus-visible:ring-offset-2
+                                    active:scale-[0.98]
+                                "
+                        >
+                            <span>Book a Demo</span>
+                            <ArrowRight
+                                size={18}
+                                className="-rotate-45 transition-transform duration-200 group-hover:rotate-0"
+                            />
+                        </Link>
+                    </motion.div>
                 </div>
             </div>
         </section>

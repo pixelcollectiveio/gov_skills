@@ -76,13 +76,12 @@ export default function Navbar() {
         <header
             className={`
         fixed top-0 left-0 right-0 z-[150]
-        transition-all duration-300 ease-out
-        ${isScrolled ? 'pt-3' : 'pt-5'}
+        pt-5
       `}
         >
             <nav
                 ref={navRef}
-                className="container flex items-center justify-center"
+                className="container flex items-center justify-between"
                 role="navigation"
                 aria-label="Main navigation"
             >
@@ -90,7 +89,7 @@ export default function Navbar() {
             DESKTOP NAVIGATION — TWO SEPARATE FLOATING PILL ISLANDS
             Matching Passionfroot.me/about verbatim
         ═══════════════════════════════════════════════════════════════════ */}
-                <div className="hidden lg:flex items-center justify-between w-full max-w-[1120px]">
+                <div className="hidden lg:flex items-center justify-between w-full">
                     {/* ════════════════════════════════════════════════════════════════
                         LEFT ISLAND: Logo + Divider + Dropdowns
                     ════════════════════════════════════════════════════════════════ */}
@@ -98,7 +97,7 @@ export default function Navbar() {
                         className={`
                             flex items-center gap-4
                             bg-white border border-warm-gray/30
-                            rounded-full pl-5 pr-3 py-2
+                            rounded-xl pl-5 pr-3 py-2
                             transition-shadow duration-300
                             ${isScrolled ? 'shadow-nav' : 'shadow-sm'}
                         `}
@@ -107,13 +106,13 @@ export default function Navbar() {
                         <Link
                             to="/"
                             className="
-                                text-[1.125rem] font-semibold tracking-tight text-deep-navy
+                                text-[1.125rem] font-semibold tracking-tight
                                 transition-opacity duration-200
                                 hover:opacity-80 focus-visible:opacity-80
                                 active:opacity-70
                             "
                         >
-                            govskills
+                            <span className="text-[#3a392d]">gov</span><span className="text-[#736e4e]">skills</span>
                         </Link>
 
                         {/* Divider */}
@@ -147,7 +146,7 @@ export default function Navbar() {
                         className={`
                             flex items-center gap-1
                             bg-white border border-warm-gray/30
-                            rounded-full pl-4 pr-1.5 py-1.5
+                            rounded-xl pl-4 pr-1.5 py-1.5
                             transition-shadow duration-300
                             ${isScrolled ? 'shadow-nav' : 'shadow-sm'}
                         `}
@@ -179,35 +178,25 @@ export default function Navbar() {
                         {/* Divider */}
                         <div className="h-5 w-px bg-warm-gray/60 mx-1" aria-hidden="true" />
 
-                        {/* Login Link (mimicking Passionfroot structure) */}
-                        <Link
-                            to="/login"
-                            className="
-                                px-3 py-1.5 text-sm font-medium text-deep-navy-70
-                                transition-colors duration-200
-                                hover:text-deep-navy focus-visible:text-deep-navy
-                            "
-                        >
-                            Login
-                        </Link>
 
-                        {/* Primary CTA — Dark Charcoal Pill (Passionfroot verbatim) */}
+
+                        {/* Primary CTA — Moss Green with light-to-dark hover */}
                         <Link
                             to="/employers"
                             className="
                                 group flex items-center gap-1.5
                                 px-4 py-2 text-sm font-semibold
-                                bg-[#191A1A] text-white rounded-full
+                                bg-[#736e4e] text-white rounded-lg
                                 transition-all duration-200
-                                hover:bg-[#2a2b2b]
-                                focus-visible:ring-2 focus-visible:ring-[#191A1A] focus-visible:ring-offset-2
+                                hover:bg-[#3a392d]
+                                focus-visible:ring-2 focus-visible:ring-[#3a392d] focus-visible:ring-offset-2
                                 active:scale-[0.98]
                             "
                         >
                             <span>Book a Demo</span>
                             <ArrowRight
-                                size={14}
-                                className="transition-transform duration-200 group-hover:translate-x-0.5"
+                                size={18}
+                                className="-rotate-45 transition-transform duration-200 group-hover:rotate-0"
                             />
                         </Link>
                     </div>
@@ -224,8 +213,8 @@ export default function Navbar() {
             ${isScrolled ? 'shadow-nav' : 'shadow-none'}
           `}
                 >
-                    <Link to="/" className="text-lg font-semibold tracking-tight text-deep-navy">
-                        govskills
+                    <Link to="/" className="text-lg font-semibold tracking-tight">
+                        <span className="text-[#3a392d]">gov</span><span className="text-[#736e4e]">skills</span>
                     </Link>
 
                     <button
@@ -295,14 +284,14 @@ export default function Navbar() {
                                         to="/employers"
                                         className="
                       w-full py-3 text-center font-semibold
-                      bg-[#191A1A] text-white rounded-full
+                      bg-[#736e4e] text-white rounded-full
                       flex items-center justify-center gap-2
                       transition-all duration-200
-                      hover:bg-[#2a2b2b] active:scale-[0.98]
+                      hover:bg-[#3a392d] active:scale-[0.98]
                     "
                                     >
                                         <span>Book a Demo</span>
-                                        <ArrowRight size={16} />
+                                        <ArrowRight size={18} className="-rotate-45 transition-transform duration-200 group-hover:rotate-0" />
                                     </Link>
                                 </div>
                             </div>
@@ -326,7 +315,7 @@ interface NavDropdownProps {
     onKeyDown: (e: React.KeyboardEvent) => void
 }
 
-function NavDropdown({ name, label, items, isOpen, onToggle, onKeyDown }: NavDropdownProps) {
+function NavDropdown({ label, items, isOpen, onToggle, onKeyDown }: NavDropdownProps) {
     return (
         <div className="relative">
             <button
