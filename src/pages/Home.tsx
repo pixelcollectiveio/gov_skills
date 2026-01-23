@@ -1,6 +1,5 @@
 import Hero from '../components/Hero'
 import BenefitsSection from '../components/BenefitsSection'
-import SocialProof from '../components/SocialProof'
 
 /* ═══════════════════════════════════════════════════════════════════════════
    HOME PAGE
@@ -12,8 +11,7 @@ export default function Home() {
         <main>
             <Hero />
             <BenefitsSection />
-            <SocialProof />
+            {/* SocialProof temporarily removed for redesign */}
         </main>
     )
 }
-
