@@ -148,7 +148,6 @@ export default function Navbar() {
 
                         {/* Employers Dropdown */}
                         <NavDropdown
-                            name="employers"
                             label="Employers"
                             items={employersLinks}
                             isOpen={activeDropdown === 'employers'}
@@ -158,7 +157,6 @@ export default function Navbar() {
 
                         {/* Job Seekers Dropdown */}
                         <NavDropdown
-                            name="jobseekers"
                             label="Job Seekers"
                             items={jobSeekersLinks}
                             isOpen={activeDropdown === 'jobseekers'}
@@ -356,7 +354,6 @@ export default function Navbar() {
    DROPDOWN COMPONENT — Click-to-open with choreographed motion
    ───────────────────────────────────────────────────────────────────────────── */
 interface NavDropdownProps {
-    name: string
     label: string
     items: DropdownItem[]
     isOpen: boolean
