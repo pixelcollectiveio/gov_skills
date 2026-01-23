@@ -40,6 +40,30 @@ export default function Navbar() {
         return () => window.removeEventListener('scroll', handleScroll)
     }, [])
 
+    // Measure and set nav height variable
+    useEffect(() => {
+        const updateHeight = () => {
+            if (navRef.current) {
+                const height = navRef.current.offsetHeight
+                document.documentElement.style.setProperty('--nav-h', `${height}px`)
+            }
+        }
+
+        // Initial set
+        updateHeight()
+
+        // Update on resize
+        window.addEventListener('resize', updateHeight)
+
+        // Update on scroll (in case padding changes)
+        window.addEventListener('scroll', updateHeight, { passive: true })
+
+        return () => {
+            window.removeEventListener('resize', updateHeight)
+            window.removeEventListener('scroll', updateHeight)
+        }
+    }, [])
+
     // Close dropdown on outside click
     useEffect(() => {
         const handleClickOutside = (e: MouseEvent) => {
@@ -88,7 +112,7 @@ export default function Navbar() {
                 {/* ═══════════════════════════════════════════════════════════════════
             DESKTOP NAVIGATION — TWO SEPARATE FLOATING PILL ISLANDS
             Matching Passionfroot.me/about verbatim
-        ═══════════════════════════════════════════════════════════════════ */}
+            ═══════════════════════════════════════════════════════════════════ */}
                 <div className="hidden lg:flex items-center justify-between w-full">
                     {/* ════════════════════════════════════════════════════════════════
                         LEFT ISLAND: Logo + Divider + Dropdowns
@@ -96,11 +120,15 @@ export default function Navbar() {
                     <div
                         className={`
                             flex items-center gap-4
-                            bg-white border border-warm-gray/30
                             rounded-xl pl-5 pr-3 py-2
                             transition-shadow duration-300
+                            border transition-colors duration-500
                             ${isScrolled ? 'shadow-nav' : 'shadow-sm'}
                         `}
+                        style={{
+                            backgroundColor: 'var(--bg-surface)',
+                            borderColor: 'var(--border-subtle)'
+                        }}
                     >
                         {/* Logo */}
                         <Link
@@ -112,11 +140,11 @@ export default function Navbar() {
                                 active:opacity-70
                             "
                         >
-                            <span className="text-[#3a392d]">gov</span><span className="text-[#736e4e]">skills</span>
+                            <span style={{ color: 'var(--text-primary)' }}>gov</span><span style={{ color: 'var(--text-accent)' }}>skills</span>
                         </Link>
 
                         {/* Divider */}
-                        <div className="h-5 w-px bg-warm-gray/60" aria-hidden="true" />
+                        <div className="h-5 w-px" style={{ backgroundColor: 'var(--border-strong)' }} aria-hidden="true" />
 
                         {/* Employers Dropdown */}
                         <NavDropdown
@@ -145,20 +173,24 @@ export default function Navbar() {
                     <div
                         className={`
                             flex items-center gap-1
-                            bg-white border border-warm-gray/30
                             rounded-xl pl-4 pr-1.5 py-1.5
                             transition-shadow duration-300
+                            border transition-colors duration-500
                             ${isScrolled ? 'shadow-nav' : 'shadow-sm'}
                         `}
+                        style={{
+                            backgroundColor: 'var(--bg-surface)',
+                            borderColor: 'var(--border-subtle)'
+                        }}
                     >
                         {/* Resources Link */}
                         <Link
                             to="/resources"
                             className="
-                                px-3 py-1.5 text-sm font-medium text-deep-navy-70
+                                px-3 py-1.5 text-sm font-medium
                                 transition-colors duration-200
-                                hover:text-deep-navy focus-visible:text-deep-navy
                             "
+                            style={{ color: 'var(--text-secondary)' }}
                         >
                             Resources
                         </Link>
@@ -167,16 +199,16 @@ export default function Navbar() {
                         <Link
                             to="/jobs"
                             className="
-                                px-3 py-1.5 text-sm font-medium text-deep-navy-70
+                                px-3 py-1.5 text-sm font-medium
                                 transition-colors duration-200
-                                hover:text-deep-navy focus-visible:text-deep-navy
                             "
+                            style={{ color: 'var(--text-secondary)' }}
                         >
                             Explore Jobs
                         </Link>
 
                         {/* Divider */}
-                        <div className="h-5 w-px bg-warm-gray/60 mx-1" aria-hidden="true" />
+                        <div className="h-5 w-px mx-1" style={{ backgroundColor: 'var(--border-strong)' }} aria-hidden="true" />
 
 
 
@@ -186,12 +218,15 @@ export default function Navbar() {
                             className="
                                 group flex items-center gap-1.5
                                 px-4 py-2 text-sm font-semibold
-                                bg-[#736e4e] text-white rounded-lg
+                                rounded-lg
                                 transition-all duration-200
-                                hover:bg-[#3a392d]
-                                focus-visible:ring-2 focus-visible:ring-[#3a392d] focus-visible:ring-offset-2
+                                focus-visible:ring-2 focus-visible:ring-offset-2
                                 active:scale-[0.98]
                             "
+                            style={{
+                                backgroundColor: 'var(--btn-primary-bg)',
+                                color: 'var(--btn-primary-text)'
+                            }}
                         >
                             <span>Book a Demo</span>
                             <ArrowRight
@@ -208,23 +243,25 @@ export default function Navbar() {
                 <div
                     className={`
             lg:hidden flex items-center justify-between w-full
-            bg-[#FDFBF7] border border-warm-gray/40
-            rounded-full px-5 py-3
+            rounded-full px-5 py-3 border transition-colors duration-500
             ${isScrolled ? 'shadow-nav' : 'shadow-none'}
           `}
+                    style={{
+                        backgroundColor: 'var(--bg-surface-alt)',
+                        borderColor: 'var(--border-subtle)'
+                    }}
                 >
                     <Link to="/" className="text-lg font-semibold tracking-tight">
-                        <span className="text-[#3a392d]">gov</span><span className="text-[#736e4e]">skills</span>
+                        <span style={{ color: 'var(--text-primary)' }}>gov</span><span style={{ color: 'var(--text-accent)' }}>skills</span>
                     </Link>
 
                     <button
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                         className="
-              p-2 -mr-2 text-deep-navy
+              p-2 -mr-2
               transition-colors duration-200
-              hover:text-moss-green
-              focus-visible:text-moss-green
             "
+                        style={{ color: 'var(--text-primary)' }}
                         aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
                         aria-expanded={isMobileMenuOpen}
                     >
@@ -242,26 +279,30 @@ export default function Navbar() {
                             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                             className="
                 lg:hidden absolute top-full left-4 right-4 mt-3
-                bg-white border border-warm-gray/30
                 rounded-2xl shadow-lg p-6
-                z-[100]
+                z-[100] border transition-colors duration-500
               "
+                            style={{
+                                backgroundColor: 'var(--bg-surface)',
+                                borderColor: 'var(--border-subtle)'
+                            }}
                         >
                             <div className="space-y-6">
                                 {/* Employers Section */}
                                 <MobileSection title="Employers" items={employersLinks} />
 
-                                <div className="h-px bg-warm-gray/30" />
+                                <div className="h-px" style={{ backgroundColor: 'var(--border-subtle)' }} />
 
                                 {/* Job Seekers Section */}
                                 <MobileSection title="Job Seekers" items={jobSeekersLinks} />
 
-                                <div className="h-px bg-warm-gray/30" />
+                                <div className="h-px" style={{ backgroundColor: 'var(--border-subtle)' }} />
 
                                 {/* Resources Link */}
                                 <Link
                                     to="/resources"
-                                    className="block text-base font-medium text-deep-navy hover:text-moss-green transition-colors"
+                                    className="block text-base font-medium transition-colors"
+                                    style={{ color: 'var(--text-primary)' }}
                                 >
                                     Resources
                                 </Link>
@@ -272,11 +313,15 @@ export default function Navbar() {
                                         to="/jobs"
                                         className="
                       w-full py-3 text-center font-medium
-                      border border-warm-gray rounded-xl
-                      text-deep-navy bg-transparent
+                      border rounded-xl
+                      bg-transparent
                       transition-all duration-200
-                      hover:border-deep-navy active:scale-[0.98]
+                      active:scale-[0.98]
                     "
+                                        style={{
+                                            borderColor: 'var(--border-subtle)',
+                                            color: 'var(--text-primary)'
+                                        }}
                                     >
                                         Explore Jobs
                                     </Link>
@@ -284,11 +329,15 @@ export default function Navbar() {
                                         to="/employers"
                                         className="
                       w-full py-3 text-center font-semibold
-                      bg-[#736e4e] text-white rounded-full
+                      rounded-full
                       flex items-center justify-center gap-2
                       transition-all duration-200
-                      hover:bg-[#3a392d] active:scale-[0.98]
+                      active:scale-[0.98]
                     "
+                                        style={{
+                                            backgroundColor: 'var(--btn-primary-bg)',
+                                            color: 'var(--btn-primary-text)'
+                                        }}
                                     >
                                         <span>Book a Demo</span>
                                         <ArrowRight size={18} className="-rotate-45 transition-transform duration-200 group-hover:rotate-0" />
@@ -324,9 +373,8 @@ function NavDropdown({ label, items, isOpen, onToggle, onKeyDown }: NavDropdownP
                 className={`
           flex items-center gap-1.5 text-sm font-medium
           transition-colors duration-200
-          ${isOpen ? 'text-moss-green' : 'text-deep-navy-70'}
-          hover:text-deep-navy focus-visible:text-deep-navy
         `}
+                style={{ color: isOpen ? 'var(--text-accent)' : 'var(--text-secondary)' }}
                 aria-expanded={isOpen}
                 aria-haspopup="true"
             >
@@ -349,10 +397,14 @@ function NavDropdown({ label, items, isOpen, onToggle, onKeyDown }: NavDropdownP
                         transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
                         className="
               absolute top-full left-0 mt-4 w-72
-              bg-white border border-warm-gray/30
+              border
               rounded-xl shadow-lg p-2
-              origin-top-left
+              origin-top-left transition-colors duration-500
             "
+                        style={{
+                            backgroundColor: 'var(--bg-surface)',
+                            borderColor: 'var(--border-subtle)'
+                        }}
                     >
                         {items.map((item) => (
                             <Link
@@ -361,16 +413,15 @@ function NavDropdown({ label, items, isOpen, onToggle, onKeyDown }: NavDropdownP
                                 className="
                   block px-4 py-3 rounded-lg
                   transition-colors duration-150
-                  hover:bg-heritage-cream
-                  focus-visible:bg-heritage-cream
                   group
+                  hover:bg-[var(--bg-surface-alt)]
                 "
                             >
-                                <span className="block text-sm font-medium text-deep-navy group-hover:text-moss-green transition-colors">
+                                <span className="block text-sm font-medium transition-colors" style={{ color: 'var(--text-primary)' }}>
                                     {item.label}
                                 </span>
                                 {item.description && (
-                                    <span className="block text-xs text-deep-navy-50 mt-0.5">
+                                    <span className="block text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>
                                         {item.description}
                                     </span>
                                 )}
@@ -394,7 +445,7 @@ interface MobileSectionProps {
 function MobileSection({ title, items }: MobileSectionProps) {
     return (
         <div>
-            <span className="block text-xs font-semibold text-warm-gray-dark uppercase tracking-wayfinding mb-3">
+            <span className="block text-xs font-semibold uppercase tracking-wayfinding mb-3" style={{ color: 'var(--text-muted)' }}>
                 {title}
             </span>
             <div className="space-y-2">
@@ -403,10 +454,10 @@ function MobileSection({ title, items }: MobileSectionProps) {
                         key={item.label}
                         to={item.href}
                         className="
-              block text-base font-medium text-deep-navy
+              block text-base font-medium
               transition-colors duration-150
-              hover:text-moss-green
             "
+                        style={{ color: 'var(--text-primary)' }}
                     >
                         {item.label}
                     </Link>

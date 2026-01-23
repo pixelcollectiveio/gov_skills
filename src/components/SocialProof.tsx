@@ -7,7 +7,10 @@ import { motion } from 'framer-motion'
 
 export default function SocialProof() {
     return (
-        <section className="section bg-heritage-cream border-t border-deep-navy-05 relative z-10">
+        <section
+            className="section border-t border-deep-navy-05 relative z-10"
+            style={{ backgroundColor: 'var(--bg-section-grey)' }}
+        >
             <div className="container">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
 

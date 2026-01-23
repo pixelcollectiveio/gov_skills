@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import ThemeToggle from './components/ThemeToggle'
 import Home from './pages/Home'
 import JobSeekers from './pages/JobSeekers'
 import Employers from './pages/Employers'
@@ -25,6 +26,7 @@ function App() {
                 <Route path="/resources" element={<Resources />} />
             </Routes>
             <Footer />
+            <ThemeToggle />
         </>
     )
 }

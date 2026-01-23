@@ -1,5 +1,5 @@
 import Hero from '../components/Hero'
-import FeatureGrid from '../components/FeatureGrid'
+import BenefitsSection from '../components/BenefitsSection'
 import SocialProof from '../components/SocialProof'
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -11,8 +11,9 @@ export default function Home() {
     return (
         <main>
             <Hero />
-            <FeatureGrid />
+            <BenefitsSection />
             <SocialProof />
         </main>
     )
 }
+
