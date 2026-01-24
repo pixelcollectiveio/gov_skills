@@ -12,7 +12,14 @@ export default function BenefitsSection() {
             className="relative z-[2] shadow-[0_-20px_40px_rgba(0,0,0,0.02)] transition-colors duration-500"
             style={{ backgroundColor: 'var(--bg-section-grey)' }}
         >
-            <FloraStyleFeaturesSection />
+            <FloraStyleFeaturesSection
+                id="benefits-placeholder"
+                badge="BENEFITS"
+                title="Benefits"
+                description="Description placeholder"
+                cards={[]}
+                cta={{ label: 'Learn more', href: '#' }}
+            />
         </section>
     )
 }
