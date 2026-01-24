@@ -297,6 +297,12 @@ body::before {
 }
 
 /* UTILITY CLASSES */
+@layer components {
+  .btn-prime-cta {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm font-medium transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] bg-[#222F30] text-white hover:bg-[var(--color-lime-accent)] hover:text-[#222F30] focus-visible:ring-2 focus-visible:ring-[#222F30]/30 focus-visible:ring-offset-2;
+  }
+}
+
 @layer utilities {
   .container {
     width: 100%;

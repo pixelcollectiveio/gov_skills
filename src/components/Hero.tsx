@@ -206,24 +206,12 @@ export default function Hero() {
                     >
                         <Link
                             to="/employers"
-                            className="
-                                group inline-flex items-center justify-center gap-2
-                                px-6 py-3
-                                rounded-lg text-sm font-semibold
-                                transition-all duration-200
-                                focus-visible:ring-2 focus-visible:ring-offset-2
-                                active:scale-[0.98]
-                                hover:bg-[#A7E26E] hover:text-[#222F30]
-                            "
-                            style={{
-                                backgroundColor: '#222F30',
-                                color: '#FFFFFF',
-                            }}
+                            className="btn-prime-cta group"
                         >
                             <span>Book a Demo</span>
                             <ArrowRight
                                 size={18}
-                                className="-rotate-45 transition-transform duration-200 group-hover:rotate-0"
+                                className="-rotate-45 transition-transform duration-300 group-hover:rotate-0"
                             />
                         </Link>
                     </motion.div>

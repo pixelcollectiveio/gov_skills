@@ -20,7 +20,7 @@ import { Link } from 'react-router-dom'
 const FLORA_EASING = 'cubic-bezier(0.2, 0.8, 0.2, 1)'
 const TRANSITION_DURATION = '300ms'
 
-interface FeatureCard {
+export interface FeatureCard {
     number: string
     title: string
     body: string
@@ -29,34 +29,30 @@ interface FeatureCard {
     imagePlaceholder: string
 }
 
-const featureCards: FeatureCard[] = [
-    {
-        number: '01',
-        title: 'Jobs decoded',
-        body: 'We turn government job posts into plain English so you can see the real opportunity.',
-        linkText: 'Learn',
-        linkHref: '/job-seekers#decoded',
-        imagePlaceholder: 'Job Translation UI'
-    },
-    {
-        number: '02',
-        title: 'Match your top skills',
-        body: 'See exactly how your skills and experience translates to government roles.',
-        linkText: 'Learn',
-        linkHref: '/job-seekers#skills',
-        imagePlaceholder: 'Skills Matching UI'
-    },
-    {
-        number: '03',
-        title: 'Skip the confusion',
-        body: 'Navigate federal, state, and local government hiring in one place, with confidence.',
-        linkText: 'Learn',
-        linkHref: '/job-seekers#clarity',
-        imagePlaceholder: 'Navigation UI'
+export interface FloraSectionProps {
+    badge: string
+    title: React.ReactNode
+    description: string
+    cards: FeatureCard[]
+    cta: {
+        label: string
+        href: string
     }
-]
+    id?: string
+    className?: string
+    style?: React.CSSProperties
+}
 
-export default function FloraStyleFeaturesSection() {
+export default function FloraStyleFeaturesSection({
+    badge,
+    title,
+    description,
+    cards,
+    cta,
+    id,
+    className = '',
+    style
+}: FloraSectionProps) {
     const [activeIndex, setActiveIndex] = useState(-1) // Default: -1 (All collapsed/equal)
 
     const handleCardInteraction = useCallback((index: number) => {
@@ -69,7 +65,7 @@ export default function FloraStyleFeaturesSection() {
     }, [])
 
     return (
-        <div className="py-20 md:py-32">
+        <div id={id} className={`py-20 md:py-32 ${className}`} style={style}>
             <div className="container max-w-[1400px] mx-auto px-6 lg:px-8">
                 {/* ═══════════════════════════════════════════════════════════════
                     DARK STAGE CONTAINER
@@ -89,6 +85,13 @@ export default function FloraStyleFeaturesSection() {
                             HEADER SECTION — LEFT ALIGNED
                         ═══════════════════════════════════════════════════════════ */}
                         <div className="text-left mb-16 md:mb-20 w-full">
+                            {/* BADGE */}
+                            <div className="inline-flex items-center px-3 py-1 rounded-full border border-[rgba(26,26,26,0.1)] bg-[rgba(26,26,26,0.03)] mb-6">
+                                <span className="text-xs font-semibold tracking-wider uppercase text-[#222F30]/70">
+                                    {badge}
+                                </span>
+                            </div>
+
                             <motion.h2
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
@@ -97,13 +100,7 @@ export default function FloraStyleFeaturesSection() {
                                 className="text-3xl md:text-4xl lg:text-5xl font-normal leading-[1.1] tracking-[-0.02em] mb-6"
                                 style={{ color: '#222F30' }}
                             >
-                                Convert your skills into{' '}
-                                <span
-                                    className="italic"
-                                    style={{ fontFamily: '"Instrument Serif", serif', color: '#3D5252' }}
-                                >
-                                    public good.
-                                </span>
+                                {title}
                             </motion.h2>
 
                             <motion.p
@@ -114,8 +111,7 @@ export default function FloraStyleFeaturesSection() {
                                 className="text-base md:text-lg mb-8 max-w-xl"
                                 style={{ color: 'rgba(26, 26, 26, 0.6)' }}
                             >
-                                Find roles in city, county, state, or federal government agencies
-                                that fit your skills and drive real change.
+                                {description}
                             </motion.p>
 
                             <motion.div
@@ -125,20 +121,14 @@ export default function FloraStyleFeaturesSection() {
                                 transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
                             >
                                 <Link
-                                    to="/jobs"
-                                    className="
-                                        inline-flex items-center gap-2
-                                        px-6 py-3 rounded-lg
-                                        text-sm font-medium
-                                        transition-all duration-300
-                                        hover:scale-[1.02]
-                                        focus-visible:ring-2 focus-visible:ring-[#222F30]/30 focus-visible:ring-offset-2
-                                        bg-[#222F30] text-white
-                                        hover:bg-[#A7E26E] hover:text-[#222F30]
-                                    "
+                                    to={cta.href}
+                                    className="btn-prime-cta group"
                                 >
-                                    <span>Explore Jobs</span>
-                                    <ArrowRight size={14} className="-rotate-45" />
+                                    <span>{cta.label}</span>
+                                    <ArrowRight
+                                        size={18}
+                                        className="-rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                                    />
                                 </Link>
                             </motion.div>
                         </div>
@@ -156,7 +146,7 @@ export default function FloraStyleFeaturesSection() {
                                 height: '520px'
                             }}
                         >
-                            {featureCards.map((card, index) => (
+                            {cards.map((card, index) => (
                                 <FeatureCardComponent
                                     key={card.number}
                                     card={card}

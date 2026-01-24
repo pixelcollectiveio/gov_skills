@@ -213,24 +213,12 @@ export default function Navbar() {
                         {/* Primary CTA — Moss Green with light-to-dark hover */}
                         <Link
                             to="/employers"
-                            className="
-                                group flex items-center gap-1.5
-                                px-4 py-2 text-sm font-semibold
-                                rounded-lg
-                                transition-all duration-200
-                                focus-visible:ring-2 focus-visible:ring-offset-2
-                                active:scale-[0.98]
-                                hover:bg-[#A7E26E] hover:text-[#222F30]
-                            "
-                            style={{
-                                backgroundColor: '#222F30',
-                                color: '#FFFFFF'
-                            }}
+                            className="btn-prime-cta group"
                         >
                             <span>Book a Demo</span>
                             <ArrowRight
                                 size={18}
-                                className="-rotate-45 transition-transform duration-200 group-hover:rotate-0"
+                                className="-rotate-45 transition-transform duration-300 group-hover:rotate-0"
                             />
                         </Link>
                     </div>
@@ -242,7 +230,7 @@ export default function Navbar() {
                 <div
                     className={`
             lg:hidden flex items-center justify-between w-full
-            rounded-full px-5 py-3 border transition-colors duration-500
+            rounded-xl px-5 py-3 border transition-colors duration-500
             ${isScrolled ? 'shadow-nav' : 'shadow-none'}
           `}
                     style={{
@@ -333,14 +321,11 @@ export default function Navbar() {
                       transition-all duration-200
                       active:scale-[0.98]
                       hover:bg-[#A7E26E] hover:text-[#222F30]
+                      btn-prime-cta group w-full
                     "
-                                        style={{
-                                            backgroundColor: '#222F30',
-                                            color: '#FFFFFF'
-                                        }}
                                     >
                                         <span>Book a Demo</span>
-                                        <ArrowRight size={18} className="-rotate-45 transition-transform duration-200 group-hover:rotate-0" />
+                                        <ArrowRight size={18} className="-rotate-45 transition-transform duration-300 group-hover:rotate-0" />
                                     </Link>
                                 </div>
                             </div>
