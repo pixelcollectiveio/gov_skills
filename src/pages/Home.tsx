@@ -84,7 +84,7 @@ export default function Home() {
                 cards={jobSeekersCards}
                 cta={{ label: 'Explore Jobs', href: '/jobs' }}
                 style={{ scrollMarginTop: 'calc(var(--nav-h) + 24px)' }}
-                className="relative xl:sticky xl:top-0 z-10 shadow-[0_-20px_40px_rgba(0,0,0,0.02)] min-h-screen flex items-center bg-[var(--color-agencor-bg)] mb-40 border-t border-[var(--border-subtle)] rounded-t-[var(--radius-xl)]"
+                className="relative sticky-safe z-10 shadow-[0_-20px_40px_rgba(0,0,0,0.02)] min-h-[100svh] flex items-center bg-[var(--color-agencor-bg)] mb-40 border-t border-[var(--border-subtle)] rounded-t-[var(--radius-xl)]"
             />
 
             {/* ══════════════════════════════════════════════════════════════════════
@@ -106,7 +106,7 @@ export default function Home() {
                 cards={employersCards}
                 cta={{ label: 'Book a demo', href: '/employers' }}
                 style={{ scrollMarginTop: 'calc(var(--nav-h) + 24px)' }}
-                className="relative z-20 shadow-[0_-20px_40px_rgba(0,0,0,0.02)] min-h-screen flex items-center bg-white border-t border-[var(--border-subtle)] rounded-t-[var(--radius-xl)]"
+                className="relative z-20 shadow-[0_-20px_40px_rgba(0,0,0,0.02)] min-h-[100svh] flex items-center bg-white border-t border-[var(--border-subtle)] rounded-t-[var(--radius-xl)]"
             />
 
             {/* SocialProof temporarily removed for redesign */}

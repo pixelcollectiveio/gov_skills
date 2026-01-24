@@ -176,7 +176,7 @@
   --space-20: 5rem;
   --space-24: 6rem;
   --space-32: 8rem;
-  --space-40: 10rem;
+  --spacing-40: 10rem;
 }
 
 .dark {
@@ -349,5 +349,13 @@ body::before {
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
+  }
+
+  /* Safe sticky: Only stick on large screens AND when height is sufficient */
+  @media (min-width: 1280px) and (min-height: 900px) {
+    .sticky-safe {
+      position: sticky;
+      top: 0;
+    }
   }
 }
