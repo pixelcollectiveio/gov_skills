@@ -72,7 +72,7 @@ export default function FloraStyleFeaturesSection({
                     Rounded corners, subtle border, ambient glow
                 ═══════════════════════════════════════════════════════════════ */}
                 <div
-                    className="relative rounded-[32px] overflow-hidden"
+                    className="relative rounded-[var(--radius-xl)] overflow-hidden"
                     style={{
                         /* Light background variant - no dark container */
                         backgroundColor: 'transparent'

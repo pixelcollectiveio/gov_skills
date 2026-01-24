@@ -120,7 +120,7 @@ export default function Navbar() {
                     <div
                         className={`
                             flex items-center gap-4
-                            rounded-xl pl-5 pr-3 py-2
+                            rounded-xl pl-5 pr-3 h-[48px]
                             transition-shadow duration-300
                             border transition-colors duration-500
                             ${isScrolled ? 'shadow-nav' : 'shadow-sm'}
@@ -171,7 +171,7 @@ export default function Navbar() {
                     <div
                         className={`
                             flex items-center gap-1
-                            rounded-xl pl-4 pr-1.5 py-1.5
+                            rounded-xl pl-4 pr-1.5 h-[48px]
                             transition-shadow duration-300
                             border transition-colors duration-500
                             ${isScrolled ? 'shadow-nav' : 'shadow-sm'}

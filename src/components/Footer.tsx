@@ -42,7 +42,7 @@ export default function Footer() {
     return (
         <footer
             className="relative overflow-hidden bg-[#1C1C1C]"
-            style={{ borderRadius: '1.5rem 1.5rem 0 0' }}
+            style={{ borderRadius: 'var(--radius-xl) var(--radius-xl) 0 0' }}
         >
             {/* ═══════════════════════════════════════════════════════════════════
                 TOP SECTION — Large Statement (On dark background)

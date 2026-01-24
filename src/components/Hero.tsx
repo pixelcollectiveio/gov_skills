@@ -134,7 +134,7 @@ export default function Hero() {
     return (
         <section
             ref={sectionRef}
-            className="sticky top-0 z-[1] flex flex-col justify-center items-center transition-colors duration-500"
+            className="relative z-0 flex flex-col justify-center items-center transition-colors duration-500"
             style={{
                 minHeight: 'calc(100svh - var(--nav-h, 80px))',
                 paddingTop: 'clamp(64px, 8vh, 120px)',

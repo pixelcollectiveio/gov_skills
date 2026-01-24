@@ -83,7 +83,8 @@ export default function Home() {
                 description="Find roles in city, county, state, or federal government agencies that fit your skills and drive real change."
                 cards={jobSeekersCards}
                 cta={{ label: 'Explore Jobs', href: '/jobs' }}
-                className="relative xl:sticky xl:top-0 z-[10] shadow-[0_-20px_40px_rgba(0,0,0,0.02)] min-h-screen flex items-center bg-[var(--color-agencor-bg)] mb-40"
+                style={{ scrollMarginTop: 'calc(var(--nav-h) + 24px)' }}
+                className="relative xl:sticky xl:top-0 z-10 shadow-[0_-20px_40px_rgba(0,0,0,0.02)] min-h-screen flex items-center bg-[var(--color-agencor-bg)] mb-40 border-t border-[var(--border-subtle)] rounded-t-[var(--radius-xl)]"
             />
 
             {/* ══════════════════════════════════════════════════════════════════════
@@ -104,7 +105,8 @@ export default function Home() {
                 description="With ⅓ of government employees eligible to retire in the next decade, agencies are on the cusp of a hiring crisis. The only way out is to find new candidates – and new ways for them to find you."
                 cards={employersCards}
                 cta={{ label: 'Book a demo', href: '/employers' }}
-                className="relative z-[20] shadow-[0_-20px_40px_rgba(0,0,0,0.02)] min-h-screen flex items-center bg-white"
+                style={{ scrollMarginTop: 'calc(var(--nav-h) + 24px)' }}
+                className="relative z-20 shadow-[0_-20px_40px_rgba(0,0,0,0.02)] min-h-screen flex items-center bg-white border-t border-[var(--border-subtle)] rounded-t-[var(--radius-xl)]"
             />
 
             {/* SocialProof temporarily removed for redesign */}
