@@ -83,7 +83,7 @@ export default function Home() {
                 description="Find roles in city, county, state, or federal government agencies that fit your skills and drive real change."
                 cards={jobSeekersCards}
                 cta={{ label: 'Explore Jobs', href: '/jobs' }}
-                className="sticky top-0 z-[10] shadow-[0_-20px_40px_rgba(0,0,0,0.02)] min-h-screen flex items-center bg-[var(--color-agencor-bg)] mb-40"
+                className="relative xl:sticky xl:top-0 z-[10] shadow-[0_-20px_40px_rgba(0,0,0,0.02)] min-h-screen flex items-center bg-[var(--color-agencor-bg)] mb-40"
             />
 
             {/* ══════════════════════════════════════════════════════════════════════

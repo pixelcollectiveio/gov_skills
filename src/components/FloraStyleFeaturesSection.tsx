@@ -139,11 +139,10 @@ export default function FloraStyleFeaturesSection({
                             Mobile: stacked column
                         ═══════════════════════════════════════════════════════════ */}
                         <div
-                            className="flex flex-col md:flex-row gap-4 md:gap-5"
                             onMouseLeave={handleRowMouseLeave}
+                            className="flex flex-col md:flex-row gap-4 md:gap-5 md:h-[520px]"
                             style={{
-                                /* Fixed height to ABSOLUTELY PREVENT LAYOUT SHIFT (Bounce) */
-                                height: '520px'
+                                /* Fixed height on Desktop to prevent shift, Auto on mobile for stacking */
                             }}
                         >
                             {cards.map((card, index) => (
@@ -159,7 +158,7 @@ export default function FloraStyleFeaturesSection({
                     </div>
                 </div>
             </div>
-        </div>
+        </div >
     )
 }
 
