@@ -27,6 +27,7 @@
   --color-agencor-dark: #141414;
   --color-agencor-muted: #7F7F7F;
   --color-agencor-card: #F3F3F3;
+  --color-lime-accent: #A7E26E;
 
   --font-display: "Public Sans", system-ui, -apple-system, sans-serif;
   --font-body: "Public Sans", system-ui, -apple-system, sans-serif;
@@ -136,22 +137,22 @@
 
 /* Theme Tokens (Light/Dark System) - outside @theme */
 :root {
-  --bg-page: #F9F7F2;
+  --bg-page: var(--color-heritage-cream);
   --bg-hero: #FFFFFF;
-  --bg-section-grey: #f4f4f4;
-  --bg-footer-charcoal: #1C1C1C;
+  --bg-section-grey: var(--color-agencor-bg);
+  --bg-footer-charcoal: var(--color-deep-navy);
   --bg-surface: #FFFFFF;
-  --bg-surface-alt: #F9F7F2;
-  --text-primary: #3a392d;
-  --text-secondary: #5F5B3A;
-  --text-accent: #736e4e;
-  --text-muted: rgba(58, 57, 45, 0.6);
-  --border-subtle: rgba(58, 57, 45, 0.1);
-  --border-strong: rgba(58, 57, 45, 0.2);
-  --btn-primary-bg: #736e4e;
+  --bg-surface-alt: var(--color-heritage-cream);
+  --text-primary: var(--color-deep-navy);
+  --text-secondary: var(--color-deep-navy-70);
+  --text-accent: var(--color-moss-green);
+  --text-muted: var(--color-deep-navy-50);
+  --border-subtle: var(--color-deep-navy-10);
+  --border-strong: var(--color-deep-navy-20);
+  --btn-primary-bg: var(--color-moss-green);
   --btn-primary-text: #FFFFFF;
-  --btn-primary-hover: #3a392d;
-  --shadow-token: 0 4px 20px rgba(58, 57, 45, 0.08);
+  --btn-primary-hover: var(--color-moss-green-hover);
+  --shadow-token: 0 4px 20px rgba(26, 28, 32, 0.08);
   --z-base: 1;
   --z-dropdown: 100;
   --z-sticky: 150;

@@ -220,10 +220,11 @@ export default function Navbar() {
                                 transition-all duration-200
                                 focus-visible:ring-2 focus-visible:ring-offset-2
                                 active:scale-[0.98]
+                                hover:bg-[#A7E26E] hover:text-[#222F30]
                             "
                             style={{
-                                backgroundColor: 'var(--btn-primary-bg)',
-                                color: 'var(--btn-primary-text)'
+                                backgroundColor: '#222F30',
+                                color: '#FFFFFF'
                             }}
                         >
                             <span>Book a Demo</span>
@@ -331,10 +332,11 @@ export default function Navbar() {
                       flex items-center justify-center gap-2
                       transition-all duration-200
                       active:scale-[0.98]
+                      hover:bg-[#A7E26E] hover:text-[#222F30]
                     "
                                         style={{
-                                            backgroundColor: 'var(--btn-primary-bg)',
-                                            color: 'var(--btn-primary-text)'
+                                            backgroundColor: '#222F30',
+                                            color: '#FFFFFF'
                                         }}
                                     >
                                         <span>Book a Demo</span>
